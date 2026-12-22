@@ -1,9 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Shipping Label Resizer</title>
+    <title>Shipping Label Crop</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Resize shipping labels for Amazon, Flipkart, Meesho, Delhivery. Client-side PDF processing.">
+    <meta name="description" content="Crop, resize and arrange shipping labels for Amazon, Flipkart, Meesho, Delhivery. 100% client-side PDF processing.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Label Crop">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
@@ -20,5 +28,42 @@
 
   <body class="bg-gray-50 min-h-screen">
     <%= yield %>
+
+    <script>
+      // Register service worker
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+      }
+
+      // Capture the install prompt
+      let deferredPrompt = null
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault()
+        deferredPrompt = e
+        const banner = document.getElementById('pwa-install-banner')
+        if (banner) banner.classList.remove('hidden')
+      })
+
+      function installPWA() {
+        if (!deferredPrompt) return
+        deferredPrompt.prompt()
+        deferredPrompt.userChoice.then(result => {
+          deferredPrompt = null
+          const banner = document.getElementById('pwa-install-banner')
+          if (banner) banner.classList.add('hidden')
+        })
+      }
+
+      function dismissInstall() {
+        const banner = document.getElementById('pwa-install-banner')
+        if (banner) banner.classList.add('hidden')
+      }
+
+      // Hide banner if already installed
+      window.addEventListener('appinstalled', () => {
+        const banner = document.getElementById('pwa-install-banner')
+        if (banner) banner.classList.add('hidden')
+      })
+    </script>
   </body>
 </html>
