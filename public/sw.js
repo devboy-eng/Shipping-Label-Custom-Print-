@@ -1,4 +1,4 @@
-const CACHE_NAME = 'label-resizer-v1'
+const CACHE_NAME = 'label-resizer-v2'
 const PRECACHE_URLS = [
   '/',
   'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js',

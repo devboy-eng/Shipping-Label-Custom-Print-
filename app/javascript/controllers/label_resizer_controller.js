@@ -423,16 +423,19 @@ export default class extends Controller {
     const scaleH = maxHeight / viewport.height
     const scale = Math.min(scaleW, scaleH, 2) // cap at 2x
 
-    const scaledViewport = page.getViewport({ scale })
+    const dpr = window.devicePixelRatio || 1
+    const hiResViewport = page.getViewport({ scale: scale * dpr })
 
     const canvas = this.originalCanvasTarget
-    canvas.width = scaledViewport.width
-    canvas.height = scaledViewport.height
+    canvas.width = hiResViewport.width
+    canvas.height = hiResViewport.height
+    canvas.style.width = `${Math.round(hiResViewport.width / dpr)}px`
+    canvas.style.height = `${Math.round(hiResViewport.height / dpr)}px`
 
     const ctx = canvas.getContext('2d')
     ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-    await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise
+    await page.render({ canvasContext: ctx, viewport: hiResViewport }).promise
 
     this.currentPageTarget.textContent = this.currentPageNum
   }
@@ -451,16 +454,19 @@ export default class extends Controller {
     const scaleH = maxHeight / viewport.height
     const scale = Math.min(scaleW, scaleH, 2)
 
-    const scaledViewport = page.getViewport({ scale })
+    const dpr = window.devicePixelRatio || 1
+    const hiResViewport = page.getViewport({ scale: scale * dpr })
 
     const canvas = this.resizedCanvasTarget
-    canvas.width = scaledViewport.width
-    canvas.height = scaledViewport.height
+    canvas.width = hiResViewport.width
+    canvas.height = hiResViewport.height
+    canvas.style.width = `${Math.round(hiResViewport.width / dpr)}px`
+    canvas.style.height = `${Math.round(hiResViewport.height / dpr)}px`
 
     const ctx = canvas.getContext('2d')
     ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-    await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise
+    await page.render({ canvasContext: ctx, viewport: hiResViewport }).promise
   }
 
   showOriginalPreview() {

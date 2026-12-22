@@ -274,8 +274,23 @@
       <!-- Right Column: Preview -->
       <div class="lg:col-span-2">
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden sticky top-6">
-          <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+          <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
             <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide">Preview</h2>
+            <!-- Original/Resized Toggle -->
+            <div data-label-resizer-target="previewToggle" class="hidden">
+              <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-100">
+                <button data-action="click->label-resizer#showOriginalPreview"
+                        data-label-resizer-target="originalToggleBtn"
+                        class="px-4 py-1.5 text-xs font-medium rounded-md transition-all bg-white shadow text-gray-900">
+                  Original
+                </button>
+                <button data-action="click->label-resizer#showResizedPreview"
+                        data-label-resizer-target="resizedToggleBtn"
+                        class="px-4 py-1.5 text-xs font-medium rounded-md transition-all text-gray-500 hover:text-gray-700">
+                  Resized
+                </button>
+              </div>
+            </div>
             <!-- Page Navigation -->
             <div data-label-resizer-target="pageNav" class="hidden flex items-center gap-2">
               <button data-action="click->label-resizer#prevPage" class="p-1 rounded hover:bg-gray-100 transition-colors">
@@ -295,21 +310,6 @@
           </div>
 
           <div class="p-5">
-            <!-- Preview Toggle -->
-            <div data-label-resizer-target="previewToggle" class="hidden mb-4 flex justify-center">
-              <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-100">
-                <button data-action="click->label-resizer#showOriginalPreview"
-                        data-label-resizer-target="originalToggleBtn"
-                        class="px-4 py-1.5 text-xs font-medium rounded-md transition-all bg-white shadow text-gray-900">
-                  Original
-                </button>
-                <button data-action="click->label-resizer#showResizedPreview"
-                        data-label-resizer-target="resizedToggleBtn"
-                        class="px-4 py-1.5 text-xs font-medium rounded-md transition-all text-gray-500 hover:text-gray-700">
-                  Resized
-                </button>
-              </div>
-            </div>
 
             <!-- Preview Area -->
             <div class="flex items-center justify-center min-h-[400px] bg-gray-50 rounded-lg border border-gray-100">
@@ -343,6 +343,11 @@
 
     </div>
   </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 text-center">
+    <p class="text-xs text-gray-400">Powered by <a href="https://kuposu.co" target="_blank" rel="noopener" class="text-gray-500 hover:text-indigo-600 transition-colors font-medium">kuposu.co</a></p>
+  </footer>
 
   <!-- PWA Install Banner -->
   <div id="pwa-install-banner" class="hidden fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6">
