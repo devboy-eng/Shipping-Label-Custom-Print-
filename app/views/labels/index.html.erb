@@ -1,0 +1,350 @@
+<div class="w-full" data-controller="label-resizer">
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">Shipping Label Resizer</h1>
+            <p class="text-sm text-gray-500">Resize labels for Amazon, Flipkart, Meesho & more</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+          100% Client-Side
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left Column: Upload + Settings -->
+      <div class="lg:col-span-1 space-y-6">
+
+        <!-- Upload Zone -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100">
+            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide">Upload Label</h2>
+          </div>
+          <div class="p-5">
+            <div data-label-resizer-target="dropZone"
+                 data-action="dragover->label-resizer#dragOver dragenter->label-resizer#dragEnter dragleave->label-resizer#dragLeave drop->label-resizer#drop click->label-resizer#triggerFileInput"
+                 class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer transition-colors hover:border-indigo-400 hover:bg-indigo-50/50">
+              <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+              <p class="mt-3 text-sm font-medium text-gray-700">Drop your PDF here</p>
+              <p class="mt-1 text-xs text-gray-500">or click to browse</p>
+              <input type="file" accept=".pdf,application/pdf" class="hidden" data-label-resizer-target="fileInput" data-action="change->label-resizer#handleFileSelect">
+            </div>
+
+            <!-- File Info (hidden by default) -->
+            <div data-label-resizer-target="fileInfo" class="hidden mt-4 p-3 bg-gray-50 rounded-lg">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 min-w-0">
+                  <svg class="w-5 h-5 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
+                  </svg>
+                  <span data-label-resizer-target="fileName" class="text-sm text-gray-700 truncate"></span>
+                </div>
+                <button data-action="click->label-resizer#clearFile" class="text-gray-400 hover:text-red-500 transition-colors" title="Remove file">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-2 flex gap-4 text-xs text-gray-500">
+                <span data-label-resizer-target="fileSize"></span>
+                <span data-label-resizer-target="pageCount"></span>
+                <span data-label-resizer-target="originalSize"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform Presets -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100">
+            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide">Target Size</h2>
+          </div>
+          <div class="p-5 space-y-4">
+
+            <!-- Platform Tabs -->
+            <div class="flex flex-wrap gap-2" data-label-resizer-target="platformTabs">
+              <button data-action="click->label-resizer#selectPlatform" data-platform="amazon"
+                      class="platform-tab px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                             border-orange-300 bg-orange-50 text-orange-700 hover:bg-orange-100">
+                Amazon
+              </button>
+              <button data-action="click->label-resizer#selectPlatform" data-platform="flipkart"
+                      class="platform-tab px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                             border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100">
+                Flipkart
+              </button>
+              <button data-action="click->label-resizer#selectPlatform" data-platform="meesho"
+                      class="platform-tab px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                             border-pink-300 bg-pink-50 text-pink-700 hover:bg-pink-100">
+                Meesho
+              </button>
+              <button data-action="click->label-resizer#selectPlatform" data-platform="delhivery"
+                      class="platform-tab px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                             border-red-300 bg-red-50 text-red-700 hover:bg-red-100">
+                Delhivery
+              </button>
+              <button data-action="click->label-resizer#selectPlatform" data-platform="paper"
+                      class="platform-tab px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                             border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100">
+                Paper
+              </button>
+              <button data-action="click->label-resizer#selectPlatform" data-platform="custom"
+                      class="platform-tab px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                             border-purple-300 bg-purple-50 text-purple-700 hover:bg-purple-100">
+                Custom
+              </button>
+            </div>
+
+            <!-- Size Presets (shown for each platform) -->
+            <div data-label-resizer-target="presetContainer" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Custom Size Inputs (hidden by default) -->
+            <div data-label-resizer-target="customInputs" class="hidden space-y-3">
+              <!-- Saved sizes dropdown -->
+              <div data-label-resizer-target="savedSizesWrap" class="hidden">
+                <label class="block text-xs font-medium text-gray-600 mb-1">Saved sizes</label>
+                <select data-label-resizer-target="savedSizes" data-action="change->label-resizer#loadSavedSize"
+                        class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                  <option value="">-- Select saved size --</option>
+                </select>
+              </div>
+
+              <div class="flex gap-2 items-end">
+                <div class="flex-1">
+                  <label class="block text-xs font-medium text-gray-600 mb-1">Width</label>
+                  <input type="number" step="0.1" min="0.5" data-label-resizer-target="customWidth"
+                         data-action="input->label-resizer#updateCustomSize"
+                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500" placeholder="4" value="4">
+                </div>
+                <div class="flex-1">
+                  <label class="block text-xs font-medium text-gray-600 mb-1">Height</label>
+                  <input type="number" step="0.1" min="0.5" data-label-resizer-target="customHeight"
+                         data-action="input->label-resizer#updateCustomSize"
+                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500" placeholder="6" value="6">
+                </div>
+                <div class="flex-shrink-0">
+                  <select data-label-resizer-target="customUnit" data-action="change->label-resizer#updateCustomSize"
+                          class="rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    <option value="in">inches</option>
+                    <option value="cm">cm</option>
+                    <option value="mm">mm</option>
+                  </select>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500" data-label-resizer-target="customSizeDisplay">288 x 432 pt</p>
+
+              <!-- Save current size -->
+              <div class="flex gap-2 items-end">
+                <div class="flex-1">
+                  <input type="text" placeholder="Name (e.g. My Label)" maxlength="30"
+                         data-label-resizer-target="saveSizeName"
+                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <button data-action="click->label-resizer#saveCustomSize"
+                        class="px-3 py-2 text-xs font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex-shrink-0">
+                  Save
+                </button>
+                <button data-action="click->label-resizer#deleteSavedSize" data-label-resizer-target="deleteSavedBtn"
+                        class="hidden px-3 py-2 text-xs font-medium rounded-lg bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors flex-shrink-0">
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <!-- Current Selection Display -->
+            <div data-label-resizer-target="selectionDisplay" class="p-3 bg-indigo-50 rounded-lg border border-indigo-100">
+              <p class="text-xs text-indigo-600 font-medium">No size selected</p>
+              <p class="text-xs text-indigo-500 mt-0.5" data-label-resizer-target="selectionDetail"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrange on Page -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100">
+            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide">Arrange on Page</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Tile multiple labels onto A4 sheets</p>
+          </div>
+          <div class="p-5 space-y-4">
+
+            <!-- Labels per page selector -->
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-2">Labels per page</label>
+              <div class="flex gap-2" data-label-resizer-target="arrangePerPage">
+                <button data-action="click->label-resizer#selectArrangeCount" data-count="auto"
+                        class="arrange-pill flex-1 px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                               border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100">
+                  Auto
+                </button>
+                <button data-action="click->label-resizer#selectArrangeCount" data-count="2"
+                        class="arrange-pill flex-1 px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                               border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100">
+                  2
+                </button>
+                <button data-action="click->label-resizer#selectArrangeCount" data-count="4"
+                        class="arrange-pill flex-1 px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                               border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100">
+                  4
+                </button>
+                <button data-action="click->label-resizer#selectArrangeCount" data-count="6"
+                        class="arrange-pill flex-1 px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                               border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100">
+                  6
+                </button>
+                <button data-action="click->label-resizer#selectArrangeCount" data-count="custom"
+                        class="arrange-pill flex-1 px-3 py-1.5 text-xs font-medium rounded-full border transition-all
+                               border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100">
+                  Custom
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom label size inputs (hidden by default) -->
+            <div data-label-resizer-target="customGridInputs" class="hidden">
+              <label class="block text-xs font-medium text-gray-600 mb-1">Label size (inches)</label>
+              <div class="flex gap-2 items-center">
+                <div class="flex-1">
+                  <input type="number" min="0.5" max="11" step="0.1" value="4" placeholder="Width"
+                         data-label-resizer-target="customArrangeW"
+                         data-action="change->label-resizer#customGridChanged"
+                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div class="text-gray-400 text-sm font-medium">&times;</div>
+                <div class="flex-1">
+                  <input type="number" min="0.5" max="11" step="0.1" value="6" placeholder="Height"
+                         data-label-resizer-target="customArrangeH"
+                         data-action="change->label-resizer#customGridChanged"
+                         class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div class="text-xs text-gray-500 flex-shrink-0">in</div>
+              </div>
+            </div>
+
+            <!-- Page margin -->
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Page margin (pt)</label>
+              <input type="number" min="0" max="72" step="1" value="10"
+                     data-label-resizer-target="arrangeMargin"
+                     data-action="change->label-resizer#marginChanged"
+                     class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            </div>
+
+            <!-- Info display -->
+            <div data-label-resizer-target="arrangeInfo" class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <p class="text-xs text-gray-500">Select a layout to see arrangement info</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div class="p-5 space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <button data-action="click->label-resizer#downloadPdf" data-label-resizer-target="downloadBtn"
+                      disabled
+                      class="py-2 px-4 bg-white text-gray-700 text-sm font-medium rounded-lg border border-gray-300
+                             hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
+                             disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                Download
+              </button>
+              <button data-action="click->label-resizer#printPdf" data-label-resizer-target="printBtn"
+                      disabled
+                      class="py-2 px-4 bg-white text-gray-700 text-sm font-medium rounded-lg border border-gray-300
+                             hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
+                             disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                Print
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Preview -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden sticky top-6">
+          <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wide">Preview</h2>
+            <!-- Page Navigation -->
+            <div data-label-resizer-target="pageNav" class="hidden flex items-center gap-2">
+              <button data-action="click->label-resizer#prevPage" class="p-1 rounded hover:bg-gray-100 transition-colors">
+                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <span class="text-xs text-gray-600">
+                Page <span data-label-resizer-target="currentPage">1</span> of <span data-label-resizer-target="totalPages">1</span>
+              </span>
+              <button data-action="click->label-resizer#nextPage" class="p-1 rounded hover:bg-gray-100 transition-colors">
+                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5">
+            <!-- Preview Toggle -->
+            <div data-label-resizer-target="previewToggle" class="hidden mb-4 flex justify-center">
+              <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-100">
+                <button data-action="click->label-resizer#showOriginalPreview"
+                        data-label-resizer-target="originalToggleBtn"
+                        class="px-4 py-1.5 text-xs font-medium rounded-md transition-all bg-white shadow text-gray-900">
+                  Original
+                </button>
+                <button data-action="click->label-resizer#showResizedPreview"
+                        data-label-resizer-target="resizedToggleBtn"
+                        class="px-4 py-1.5 text-xs font-medium rounded-md transition-all text-gray-500 hover:text-gray-700">
+                  Resized
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview Area -->
+            <div class="flex items-center justify-center min-h-[400px] bg-gray-50 rounded-lg border border-gray-100">
+              <!-- Empty State -->
+              <div data-label-resizer-target="emptyState" class="text-center py-16">
+                <svg class="mx-auto h-16 w-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <p class="mt-4 text-sm text-gray-500">Upload a PDF to preview</p>
+                <p class="mt-1 text-xs text-gray-400">Supports shipping labels from all major platforms</p>
+              </div>
+
+              <!-- Original Preview Canvas -->
+              <canvas data-label-resizer-target="originalCanvas" class="hidden max-w-full max-h-[600px] shadow-lg rounded"></canvas>
+
+              <!-- Resized Preview Canvas -->
+              <canvas data-label-resizer-target="resizedCanvas" class="hidden max-w-full max-h-[600px] shadow-lg rounded"></canvas>
+            </div>
+
+            <!-- Processing Indicator -->
+            <div data-label-resizer-target="processing" class="hidden mt-4 flex items-center justify-center gap-2 text-sm text-indigo-600">
+              <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span data-label-resizer-target="processingText">Processing...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
