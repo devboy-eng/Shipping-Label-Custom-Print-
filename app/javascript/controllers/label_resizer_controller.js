@@ -91,9 +91,9 @@ export default class extends Controller {
     this.dropZoneTarget.classList.remove('border-indigo-500', 'bg-indigo-50')
     this.dropZoneTarget.classList.add('border-gray-300')
 
-    const files = event.dataTransfer.files
-    if (files.length > 0 && files[0].type === 'application/pdf') {
-      this.loadFile(files[0])
+    const files = [...event.dataTransfer.files].filter(f => f.type === 'application/pdf')
+    if (files.length > 0) {
+      this.loadFiles(files)
     }
   }
 
@@ -104,16 +104,47 @@ export default class extends Controller {
   }
 
   handleFileSelect(event) {
-    const file = event.target.files[0]
-    if (file) this.loadFile(file)
+    const files = [...event.target.files].filter(f => f.type === 'application/pdf')
+    if (files.length > 0) this.loadFiles(files)
   }
 
-  async loadFile(file) {
-    this.pdfArrayBuffer = await file.arrayBuffer()
+  async loadFiles(files) {
+    if (files.length === 1) {
+      // Single file — load directly
+      this.pdfArrayBuffer = await files[0].arrayBuffer()
+      this.fileNameTarget.textContent = files[0].name
+      this.fileSizeTarget.textContent = this.formatFileSize(files[0].size)
+    } else {
+      // Multiple files — merge into one PDF
+      this.processingTarget.classList.remove('hidden')
+      this.processingTextTarget.textContent = `Merging ${files.length} PDFs...`
 
-    // Show file info
-    this.fileNameTarget.textContent = file.name
-    this.fileSizeTarget.textContent = this.formatFileSize(file.size)
+      const { PDFDocument } = PDFLib
+      const mergedDoc = await PDFDocument.create()
+      let totalSize = 0
+
+      for (let i = 0; i < files.length; i++) {
+        this.processingTextTarget.textContent = `Merging file ${i + 1} of ${files.length}...`
+        await this._yieldToUI()
+        const bytes = await files[i].arrayBuffer()
+        totalSize += bytes.byteLength
+        const srcDoc = await PDFDocument.load(bytes)
+        const pages = await mergedDoc.copyPages(srcDoc, srcDoc.getPageIndices())
+        pages.forEach(p => mergedDoc.addPage(p))
+      }
+
+      this.processingTextTarget.textContent = 'Saving merged PDF...'
+      await this._yieldToUI()
+      const mergedBytes = await mergedDoc.save()
+      // .buffer can be larger than actual data — slice to exact size
+      this.pdfArrayBuffer = mergedBytes.slice(0).buffer
+
+      this.fileNameTarget.textContent = `${files.length} files merged`
+      this.fileSizeTarget.textContent = this.formatFileSize(totalSize)
+      this.processingTarget.classList.add('hidden')
+      this.processingTextTarget.textContent = 'Processing...'
+    }
+
     this.fileInfoTarget.classList.remove('hidden')
 
     // Load with PDF.js for preview
@@ -586,8 +617,9 @@ export default class extends Controller {
       this.processingTextTarget.textContent = 'Saving PDF...'
       await this._yieldToUI()
       const savedBytes = await newDoc.save()
-      this.resizedPdfBytes = savedBytes
-      this._resizedLabelBytes = savedBytes // keep a clean copy for arrange
+      // slice to get clean ArrayBuffer-backed Uint8Array
+      this.resizedPdfBytes = savedBytes.slice(0)
+      this._resizedLabelBytes = this.resizedPdfBytes.slice(0) // clean copy for arrange
 
       // Load resized PDF into PDF.js for preview
       const loadingTask = pdfjsLib.getDocument({ data: this.resizedPdfBytes.slice(0) })
@@ -864,7 +896,8 @@ export default class extends Controller {
 
       this.processingTextTarget.textContent = 'Saving PDF...'
       await this._yieldToUI()
-      this.resizedPdfBytes = await newDoc.save()
+      const arrangedBytes = await newDoc.save()
+      this.resizedPdfBytes = arrangedBytes.slice(0)
 
       // Load into PDF.js for preview
       const loadingTask = pdfjsLib.getDocument({ data: this.resizedPdfBytes.slice(0) })

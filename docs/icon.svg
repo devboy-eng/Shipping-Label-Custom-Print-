@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Solid background -->
+  <rect width="512" height="512" rx="102" fill="#24292f"/>
+
+  <!-- Label body - much larger, less padding -->
+  <path d="
+    M56 36
+    L456 36
+    L456 310
+    L56 310
+    Z
+  " fill="white"/>
+  <!-- Folded corner -->
+  <path d="
+    M381 36
+    L456 36
+    L456 111
+    Z
+  " fill="#24292f" opacity="0.12"/>
+  <path d="
+    M381 36
+    L381 111
+    L456 111
+  " fill="none" stroke="#24292f" stroke-width="3" opacity="0.15"/>
+
+  <!-- Barcode lines -->
+  <rect x="92" y="80" width="8" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="110" y="80" width="14" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="134" y="80" width="5" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="150" y="80" width="11" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="172" y="80" width="8" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="190" y="80" width="16" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="218" y="80" width="5" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="234" y="80" width="11" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="256" y="80" width="8" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+  <rect x="274" y="80" width="14" height="65" rx="2" fill="#24292f" opacity="0.75"/>
+
+  <!-- Divider line -->
+  <rect x="80" y="168" width="352" height="4" rx="2" fill="#24292f" opacity="0.1"/>
+
+  <!-- Address lines -->
+  <rect x="92" y="194" width="240" height="13" rx="6" fill="#24292f" opacity="0.18"/>
+  <rect x="92" y="220" width="170" height="13" rx="6" fill="#24292f" opacity="0.12"/>
+  <rect x="92" y="246" width="200" height="13" rx="6" fill="#24292f" opacity="0.08"/>
+
+  <!-- Scissors - bold and prominent -->
+  <!-- Left handle ring -->
+  <circle cx="190" cy="395" r="40" fill="none" stroke="white" stroke-width="20"/>
+  <!-- Right handle ring -->
+  <circle cx="322" cy="395" r="40" fill="none" stroke="white" stroke-width="20"/>
+  <!-- Left blade -->
+  <line x1="222" y1="374" x2="272" y2="314" stroke="white" stroke-width="18" stroke-linecap="round"/>
+  <!-- Right blade -->
+  <line x1="290" y1="374" x2="240" y2="314" stroke="white" stroke-width="18" stroke-linecap="round"/>
+  <!-- Pivot screw -->
+  <circle cx="256" cy="342" r="13" fill="white"/>
+
+  <!-- Dashed cut line extending from blades -->
+  <line x1="56" y1="310" x2="16" y2="310" stroke="white" stroke-width="6" stroke-dasharray="10,7" stroke-linecap="round" opacity="0.5"/>
+  <line x1="456" y1="310" x2="496" y2="310" stroke="white" stroke-width="6" stroke-dasharray="10,7" stroke-linecap="round" opacity="0.5"/>
+</svg>
